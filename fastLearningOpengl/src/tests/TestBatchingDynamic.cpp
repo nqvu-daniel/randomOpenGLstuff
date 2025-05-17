@@ -41,7 +41,7 @@ BatchingDynamic::BatchingDynamic()
     m_shader->Bind();
     m_texture0 = std::make_unique<Texture>("res/Textures/cute.png");
     m_texture0->Bind(0); // Bind texture to slot 0
-    m_shader->SetUniform1i("u_Texture", 0); // Tell shader to use texture slot 0
+    //m_shader->SetUniform1i("u_Texture", 0); // Tell shader to use texture slot 0
     m_texture1 = std::make_unique<Texture>("res/Textures/ChernoLogo.png"); 
     m_texture1->Bind(1); 
 

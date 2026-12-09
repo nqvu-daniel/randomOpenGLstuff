@@ -20,3 +20,7 @@ The CMake project also includes a Linux configuration using X11 and GLFW. The Li
 - [`fastLearningOpengl/src/`](fastLearningOpengl/src) contains the C++ source and vendored libraries.
 - [`fastLearningOpengl/res/`](fastLearningOpengl/res) contains shaders and textures.
 - The project code is MIT-licensed, as stated in the original README. Third-party libraries keep their own licenses, including [GLFW](https://www.glfw.org/license.html) and [glad](https://github.com/Dav1dde/glad).
+
+## Attribution
+
+This repository was built while following The Cherno's OpenGL tutorial series; the commit history tracks the episodes. The tutorial's design (renderer, vertex array and buffer abstractions) is the learning reference, and the experiments built on top of it are my own. Vendored libraries (GLFW, glad, GLM, Dear ImGui, stb_image) keep their own licenses.

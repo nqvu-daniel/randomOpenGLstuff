@@ -1,88 +1,22 @@
-🐧 **randomOpenGLstuff**
+# OpenGL Learning Projects
 
-Welcome to **randomOpenGLstuff**! 🎨✨
-My playground for learning, experimenting, and having fun with OpenGL, GLFW, and all things graphics. 🚀
+A C++ playground for learning OpenGL and experimenting with rendering. The main project uses GLFW for the window, glad to load OpenGL, and Dear ImGui for controls. The source explores shaders, textures, and batched drawing.
 
----
+## Build on Apple Silicon macOS
 
-## What’s in here?
-
-* **Modern OpenGL (3.3+)** with [GLFW](https://www.glfw.org/) and [glad](https://glad.dav1d.de/)
-* Batch rendering, shaders, and more
-* CMake-based build system for easy setup
-
-> **Note:** I haven’t tested this on  Windows—macOS and linux only for now.
-
----
-
-## Prerequisites
-
-I’m assuming that you already have CMake, GCC/Clang, and the usual build tools installed
-
-### Fedora (Linux)
+Install CMake and the Apple Command Line Tools, then run the CMake commands from the repository root.
 
 ```bash
-sudo dnf install glfw-devel
+cmake -S fastLearningOpengl -B build -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++
+cmake --build build --parallel
 ```
 
-### Ubuntu (Linux)
+These commands built an arm64 executable at `build/app`. The build copies the runtime assets into `build/res/`. The compiled app looks for GLFW at the Homebrew path `/opt/homebrew/opt/glfw/lib/libglfw.3.dylib`. Launching it on this setup requires Homebrew GLFW. The interactive window was not tested for this README.
 
-```bash
-sudo apt update
-sudo apt install build-essential cmake \
-  libgl1-mesa-dev libglu1-mesa-dev \
-  libx11-dev libxrandr-dev libxi-dev libxcursor-dev libxinerama-dev \
-  libgtk-3-dev glfw3 glfw3-dev
-```
+The CMake project also includes a Linux configuration using X11 and GLFW. The Linux build was not rerun.
 
----
+## Source and credits
 
-## Tested Platforms
-
-* **macOS** — Apple-Clang on VS Code
-* **Fedora 41** — GCC 15.1.1 (Red Hat) on VS Code v1.100
-* **Ubuntu 25.04** — GCC 14.2.0 on VS Code v1.100
-
----
-
-## Getting Started
-
-1. **Clone the repo**
-
-   ```bash
-   git clone https://github.com/danielqvu/randomOpenGLstuff.git
-   cd randomOpenGLstuff/fastLearningOpengl
-   ```
-
-2. **Build with CMake**
-
-   ```bash
-   mkdir build && cd build
-   cmake ..
-   make
-   ```
-
-3. **Run the app**
-
-   ```bash
-   ./app
-   ```
-
----
-
-## Folder Structure
-
-```
-fastLearningOpengl/
-├── src/           # C++ source code
-├── res/           # Shaders, textures, and other resources
-├── dependencies/  # GLFW, glad, etc.
-├── CMakeLists.txt
-└── README.md
-```
-
----
-
-## License
-
-This project is MIT-licensed. See the [GLFW](https://www.glfw.org/license.html) and [glad](https://glad.dav1d.de/) sites for their licenses as well.
+- [`fastLearningOpengl/src/`](fastLearningOpengl/src) contains the C++ source and vendored libraries.
+- [`fastLearningOpengl/res/`](fastLearningOpengl/res) contains shaders and textures.
+- The project code is MIT-licensed, as stated in the original README. Third-party libraries keep their own licenses, including [GLFW](https://www.glfw.org/license.html) and [glad](https://github.com/Dav1dde/glad).
